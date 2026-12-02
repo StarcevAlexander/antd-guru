@@ -80,7 +80,11 @@ pub fn derive_alias(seed: &SeedToken) -> AliasToken {
         color_error: seed.color_error.to_hex(),
         color_bg_layout: layout_light.to_string(),
         color_bg_container: container_light.to_string(),
-        color_bg_elevated: if seed.dark { "#262626".into() } else { "#ffffff".into() },
+        color_bg_elevated: if seed.dark {
+            "#262626".into()
+        } else {
+            "#ffffff".into()
+        },
         color_text: text_light.to_string(),
         color_text_secondary: if seed.dark {
             "rgba(255, 255, 255, 0.65)".into()
@@ -129,19 +133,26 @@ mod tests {
 
     #[test]
     fn dark_theme_switches_surfaces() {
-        let mut seed = SeedToken::default();
-        seed.dark = true;
+        let seed = SeedToken {
+            dark: true,
+            ..SeedToken::default()
+        };
         let alias = derive_alias(&seed);
         assert_eq!(alias.color_bg_layout, "#141414");
         assert_eq!(alias.color_bg_container, "#1f1f1f");
         assert_eq!(alias.color_bg_elevated, "#262626");
-        assert_ne!(alias.color_text, derive_alias(&SeedToken::default()).color_text);
+        assert_ne!(
+            alias.color_text,
+            derive_alias(&SeedToken::default()).color_text
+        );
     }
 
     #[test]
     fn custom_brand_recolors_primary_chain() {
-        let mut seed = SeedToken::default();
-        seed.color_primary = Rgb::from_hex("#722ed1").unwrap();
+        let seed = SeedToken {
+            color_primary: Rgb::from_hex("#722ed1").unwrap(),
+            ..SeedToken::default()
+        };
         let alias = derive_alias(&seed);
         assert_eq!(alias.color_primary, "#722ed1");
         assert_ne!(alias.color_primary_hover, alias.color_primary);

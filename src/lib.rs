@@ -6,7 +6,7 @@ pub mod palette;
 pub mod tokens;
 
 pub use notification::{
-    MessageEntry, MessageQueue, NotificationEntry, NotificationQueue, NoticeType, Placement,
+    MessageEntry, MessageQueue, NoticeType, NotificationEntry, NotificationQueue, Placement,
 };
 pub use palette::{Rgb, generate_palette, palette_hex};
 pub use tokens::{AliasToken, SeedToken, derive_alias};

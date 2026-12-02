@@ -66,12 +66,10 @@ impl MessageQueue {
         duration: u64,
         key: Option<&str>,
     ) -> String {
-        let key = key
-            .map(str::to_string)
-            .unwrap_or_else(|| {
-                self.next_key += 1;
-                format!("message_{}", self.next_key)
-            });
+        let key = key.map(str::to_string).unwrap_or_else(|| {
+            self.next_key += 1;
+            format!("message_{}", self.next_key)
+        });
         if let Some(existing) = self.entries.iter_mut().find(|e| e.key == key) {
             existing.notice_type = notice_type;
             existing.content = content.to_string();
@@ -116,9 +114,10 @@ pub struct NotificationEntry {
 }
 
 /// Where the notification stack is anchored on screen.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum Placement {
     /// Top right (default).
+    #[default]
     TopRight,
     /// Top left.
     TopLeft,

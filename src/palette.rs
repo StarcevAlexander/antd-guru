@@ -76,16 +76,15 @@ impl Rgb {
 /// step, `6` is the primary color step used by components.
 pub fn generate_palette(seed: Rgb) -> [Rgb; 10] {
     let (h, s, l) = seed.to_hsl();
-    let light_steps = [4.7, 3.9, 3.1, 2.3, 1.5];
-    let dark_steps = [1.05, 0.9, 0.75, 0.6, 0.45];
+    let light_steps = [1.75, 1.45, 1.25, 1.1, 1.02];
+    let dark_steps = [0.9, 0.8, 0.7, 0.62];
     let mut palette = [Rgb::new(0, 0, 0); 10];
     for (index, factor) in light_steps.iter().enumerate() {
-        palette[index] = Rgb::from_hsl(h, s.clamp(0.0, 0.9), (l / factor).clamp(0.0, 1.0));
+        palette[index] = Rgb::from_hsl(h, s.clamp(0.0, 0.9), (l * factor).clamp(0.0, 1.0));
     }
     palette[5] = seed;
     for (index, factor) in dark_steps.iter().enumerate() {
-        let base = l * factor;
-        palette[6 + index] = Rgb::from_hsl(h, s.clamp(0.0, 0.92), base.clamp(0.0, 1.0));
+        palette[6 + index] = Rgb::from_hsl(h, s.clamp(0.0, 0.92), (l * factor).clamp(0.0, 1.0));
     }
     palette
 }
