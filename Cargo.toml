@@ -1,0 +1,13 @@
+[package]
+name = "antd-guru"
+version = "0.1.0"
+edition = "2024"
+description = "Ant Design 5-style design token engine for Rust - seed/map/alias token chain, the antd color palette algorithm (10 steps from a seed color), built-in and dark theme derivation, and message/notification queue models with keys, updates and max-count eviction. Zero dependencies."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/StarcevAlexander/antd-guru"
+homepage = "https://github.com/StarcevAlexander/antd-guru"
+readme = "README.md"
+keywords = ["antd", "ant-design", "design-tokens", "theme", "palette"]
+categories = ["gui"]
+
+[dependencies]
